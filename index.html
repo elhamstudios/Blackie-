@@ -21,6 +21,12 @@ h1 span{color:var(--gold);font-style:italic}
 .panel{width:min(100%,480px);border:1px solid #bda87855;background:linear-gradient(145deg,#ffffff0c,#ffffff04);backdrop-filter:blur(10px);padding:clamp(24px,6vw,40px);box-shadow:0 24px 90px #0005;text-align:center}
 .panel h2{font:500 25px 'Playfair Display',serif;margin:0 0 10px}
 .panel p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 22px}
+.hidden{display:none!important}
+.choice-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.choice-buttons button{min-width:120px;padding:15px 24px;border-radius:999px;letter-spacing:1px}
+.choice-yes{background:linear-gradient(135deg,#43d879,#18ad61);color:white}
+.choice-no{background:linear-gradient(135deg,#ed4164,#c20e49);color:white}
+.tiny-note{font-size:11px!important;color:var(--muted)!important;margin:18px 0 0!important}
 input{width:100%;padding:15px 16px;border:1px solid #d9bd8270;background:#09181088;color:#fff;font:inherit;text-align:center;letter-spacing:2px;outline:none;border-radius:2px}
 input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9bd821a}
 button{border:0;cursor:pointer;font:700 11px 'DM Sans',sans-serif;letter-spacing:2px;text-transform:uppercase}
@@ -47,7 +53,19 @@ footer span{color:var(--gold)}
     <p class="sub">Some words deserve a quiet moment. This one is for you — whenever you're ready to read it.</p>
     <div class="rule"></div>
   </section>
-  <section class="panel" id="gate">
+  <section class="panel" id="welcome">
+    <h2>Before 2027 begins…</h2>
+    <p style="font-size:15px;color:var(--cream);font-weight:600">I made something special for you to start 2027. Would you like to see? 💌</p>
+    <div class="choice-buttons"><button class="choice-yes" id="yesBtn">YES ❤️</button><button class="choice-no" id="noBtn">NO 🙈</button></div>
+    <p class="tiny-note">P.S. There is only one correct answer. 😂</p>
+  </section>
+  <section class="panel hidden" id="nope">
+    <h2>Oh nooo 😭</h2><p style="font:500 25px 'Playfair Display',serif;color:var(--cream)">Why did you click no?!</p>
+    <div style="font-size:54px;margin:12px">🐱 🥺 🐶</div>
+    <p>You have to see this surprise! Give me another chance. 😂</p>
+    <button class="unlock" id="retryBtn" type="button">TRY AGAIN 💗</button>
+  </section>
+  <section class="panel hidden" id="gate">
     <h2>A note, just for you</h2>
     <p>Enter the special code to open your New Year message.<br><span style="color:var(--gold)">Hint: The two words you and Wayne say before crossing your hands when you greet.</span></p>
     <form id="unlockForm">
@@ -76,6 +94,18 @@ footer span{color:var(--gold)}
 </main>
 <script>
 const ACCESS_CODE = 'Wakanda Forever';
+document.getElementById('yesBtn').addEventListener('click', () => {
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('gate').classList.remove('hidden');
+});
+document.getElementById('noBtn').addEventListener('click', () => {
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('nope').classList.remove('hidden');
+});
+document.getElementById('retryBtn').addEventListener('click', () => {
+  document.getElementById('nope').classList.add('hidden');
+  document.getElementById('welcome').classList.remove('hidden');
+});
 const form = document.getElementById('unlockForm');
 form.addEventListener('submit', event => {
   event.preventDefault();
