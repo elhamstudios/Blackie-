@@ -49,7 +49,7 @@ footer span{color:var(--gold)}
   </section>
   <section class="panel" id="gate">
     <h2>A note, just for you</h2>
-    <p>Enter the special code to open your New Year message.</p>
+    <p>Enter the special code to open your New Year message.<br><span style="color:var(--gold)">Hint: The two words you and Wayne say before crossing your hands when you greet.</span></p>
     <form id="unlockForm">
       <input id="code" type="password" placeholder="Enter your code" autocomplete="off" aria-label="Access code">
       <button class="unlock" type="submit">Open my message&nbsp; ↗</button>
@@ -75,7 +75,7 @@ footer span{color:var(--gold)}
   <footer>THOUGHTFULLY BUILT BY <span>THE GWENZIES</span> ♡</footer>
 </main>
 <script>
-const ACCESS_CODE = 'WAKANDA2027'; // Temporary code — replace with Wakanda's chosen password.
+const ACCESS_CODE = 'Wakanda Forever';
 const form = document.getElementById('unlockForm');
 form.addEventListener('submit', event => {
   event.preventDefault();
